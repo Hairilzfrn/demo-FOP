@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sum Demo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-sm">
+    <h1 class="text-2xl font-semibold text-slate-800 mb-6 text-center">Sum of Two Numbers</h1>
+
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">Number A</label>
+        <input id="numA" type="number" value="0"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">Number B</label>
+        <input id="numB" type="number" value="0"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      </div>
+
+      <button id="sumBtn"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition">
+        Add
+      </button>
+
+      <div id="resultBox" class="hidden mt-4 text-center text-lg font-semibold text-slate-800 bg-slate-50 rounded-lg py-3">
+      </div>
+
+      <p id="errorBox" class="hidden text-sm text-red-600 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('sumBtn');
+    const resultBox = document.getElementById('resultBox');
+    const errorBox = document.getElementById('errorBox');
+
+    btn.addEventListener('click', async () => {
+      const a = document.getElementById('numA').value;
+      const b = document.getElementById('numB').value;
+
+      errorBox.classList.add('hidden');
+      resultBox.classList.add('hidden');
+
+      try {
+        const res = await fetch(`/api/sum?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`);
+        if (!res.ok) throw new Error('Request failed');
+        const data = await res.json();
+        resultBox.textContent = `${data.a} + ${data.b} = ${data.result}`;
+        resultBox.classList.remove('hidden');
+      } catch (err) {
+        errorBox.textContent = 'Something went wrong. Is the backend running?';
+        errorBox.classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
